@@ -1,6 +1,6 @@
 # Multi-stage build for the evaluation hub Go service
 # Build stage
-FROM registry.access.redhat.com/ubi9/go-toolset@sha256:4053e919374d739ee6b0007e412d89256b0bd065e0bc690c2b3905bbaab6500e AS builder
+FROM registry.access.redhat.com/ubi9/go-toolset@sha256:4759297bd367dcb2c87c17178049b1c09237ded9ac3b4e43a2b6fec243de225a AS builder
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -17,8 +17,8 @@ RUN go mod download
 # Copy source code
 COPY . .
 
-# Build arguments for versioning, please ensure to modify also in the Runtime stage below
-ARG BUILD_NUMBER=1.0.4
+# BUILD_NUMBER defaults in both stages are synced from VERSION by GitHub Actions.
+ARG BUILD_NUMBER=1.1.0
 ARG BUILD_DATE
 ARG BUILD_PACKAGE=main
 ARG GIT_HASH
@@ -65,7 +65,7 @@ ENV PORT=8080 \
     TZ=UTC
 
 # Redeclare build ARGs for labels (ARGs don't cross stage boundaries)
-ARG BUILD_NUMBER=1.0.4
+ARG BUILD_NUMBER=1.1.0
 ARG BUILD_DATE
 
 # Labels for metadata

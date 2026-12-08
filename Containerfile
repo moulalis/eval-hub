@@ -59,7 +59,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH} go build \
     ./cmd/eval_generation_worker
 
 # Runtime stage
-FROM registry.access.redhat.com/ubi10/ubi-minimal:latest
+FROM registry.access.redhat.com/ubi10/ubi-minimal:10.2@sha256:f0c7b9ae9914fcf183e7c36fc46864903c2d2caf3af327421913ae54b3d29e94
 
 # Create user and app directory.
 # UBI 10 minimal no longer ships shadow-utils (groupadd/useradd), so install it
